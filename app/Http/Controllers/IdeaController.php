@@ -1,6 +1,8 @@
 <?php
 namespace App\Http\Controllers;
 
+use App\Http\Requests\Idea\StoreIdeaRequest;
+use App\Http\Requests\Idea\UpdateIdeaRequest;
 use App\Models\Idea;
 use Illuminate\Http\Request;
 
@@ -29,14 +31,11 @@ class IdeaController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(StoreIdeaRequest $request)
     {
-        $request->validate([
-            'ideas' => 'required|min:5'
-        ]);
-        $idea = request()->input('ideas');
+
         Idea::create([
-            'description' => $idea,
+            'description' => $request->description,
             'status'      => 'pending',
         ]);
 
@@ -66,10 +65,10 @@ class IdeaController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Idea $idea)
+    public function update(UpdateIdeaRequest $request, Idea $idea)
     {
         $idea->update([
-            'description' => request('ideas'),
+            'description' => $request->description,
         ]);
         return redirect("ideas/{$idea->id}");
     }
