@@ -10,11 +10,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>{{ $title }}</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <style>
         .card{
-            background-color: beige;
-            margin: auto;
-            align-items: center;
             padding: 10px;
         }
 
@@ -25,11 +23,6 @@
 </head>
 
 <body>
-    <nav>
-        <a href="/">Home</a>
-        <a href="/about-us">About Us</a>
-        <a href="/contact-us">Contact Us</a>
-    </nav>
     {{ $slot }}
 </body>
 
