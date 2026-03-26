@@ -1,4 +1,4 @@
-<x-layout title="Contact Us">
+<x-layout title="Idea">
     <x-card class="max-width-400">
         <form method="POST" action="/ideas">
             @csrf
@@ -16,16 +16,5 @@
                     class="rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-xs hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">Save</button>
             </div>
         </form>
-
-        @if($ideas->count())
-        <h1 class="my-4 text-xl font-bold">Your Ideas</h1>
-        @endif
-        <ul>
-            @forelse ($ideas as $idea)
-                <li> {{ $idea->description }} </li>
-            @empty
-            <p>There are no Ideas</p>
-            @endforelse
-        </ul>
     </x-card>
 </x-layout>
