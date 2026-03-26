@@ -7,6 +7,9 @@
                 <div class="mt-2">
                     <textarea id="ideas" name="ideas" rows="3"
                         class="block w-full rounded-md px-3 py-1.5 text-base outline-1 -outline-offset-1 placeholder:text-gray-500 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-500 sm:text-sm/6"></textarea>
+
+                    <x-forms.error name="ideas" />
+
                 </div>
                 <p class="mt-3 text-sm/6">Write about your ideas</p>
             </div>
