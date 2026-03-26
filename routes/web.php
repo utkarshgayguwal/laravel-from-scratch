@@ -1,27 +1,32 @@
 <?php
 
-use App\Models\User;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Log;
+use App\Models\Idea;
 use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Facades\Session;
 
-Route::get('/', function(){
-    $ideas = session()->get('ideas', []);
+Route::get('/', function () {
+    $status = request()->input('status');
+    $ideas = Idea::query()
+        ->when($status, function ($q) use ($status) {
+            $q->where('status', $status);
+        })->get();
+
     return view('welcome', [
-        'ideas' => $ideas
+        'ideas' => $ideas,
     ]);
 });
 
-Route::post('/ideas', function(){
-    $ideas = request()->input('ideas');
-    session()->push('ideas', $ideas);
+Route::post('/ideas', function () {
+    $idea = request()->input('ideas');
+    Idea::create([
+        'description' => $idea,
+        'status' => 'pending',
+    ]);
+
     return redirect('/');
 });
 
-Route::get('delete-ideas', function(){
+Route::get('delete-ideas', function () {
     session()->forget('ideas');
+
     return redirect('/');
 });
-

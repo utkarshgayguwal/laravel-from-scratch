@@ -17,12 +17,12 @@
             </div>
         </form>
 
-        @if(count($ideas))
+        @if($ideas->count())
         <h1 class="my-4 text-xl font-bold">Your Ideas</h1>
         @endif
         <ul>
             @forelse ($ideas as $idea)
-                <li> {{ $idea }} </li>
+                <li> {{ $idea->description }} </li>
             @empty
             <p>There are no Ideas</p>
             @endforelse
