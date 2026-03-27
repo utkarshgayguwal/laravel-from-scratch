@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\Idea\StoreIdeaRequest;
 use App\Http\Requests\Idea\UpdateIdeaRequest;
 use App\Models\Idea;
-use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class IdeaController extends Controller
 {
@@ -13,7 +13,7 @@ class IdeaController extends Controller
      */
     public function index()
     {
-        $ideas = Idea::all();
+        $ideas = Idea::where('user_id', Auth::id())->get();
 
         return view('idea.index', [
             'ideas' => $ideas,
@@ -36,6 +36,7 @@ class IdeaController extends Controller
 
         Idea::create([
             'description' => $request->description,
+            'user_id' => Auth::id(),
             'status'      => 'pending',
         ]);
 

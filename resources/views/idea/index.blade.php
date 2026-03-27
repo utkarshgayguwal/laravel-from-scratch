@@ -7,7 +7,7 @@
         @forelse ($ideas as $idea)
             <x-idea-card href="/ideas/{{ $idea->id }}">{{ $idea->description }}</x-idea-card>
         @empty
-            <p>There are no Ideas</p>
+            <p>There are no Ideas. <a class="underline" href="ideas/create">Create New Idea</a></p>
         @endforelse
     </ul>
 </x-layout>
