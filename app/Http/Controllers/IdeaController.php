@@ -34,9 +34,8 @@ class IdeaController extends Controller
     public function store(StoreIdeaRequest $request)
     {
 
-        Idea::create([
+        Auth::user()->ideas()->create([
             'description' => $request->description,
-            'user_id' => Auth::id(),
             'status'      => 'pending',
         ]);
 
