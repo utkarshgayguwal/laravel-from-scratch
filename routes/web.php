@@ -3,6 +3,7 @@
 use App\Http\Controllers\IdeaController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\LoginController;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -29,4 +30,7 @@ Route::middleware('guest')->group(function(){
     Route::post('login', [LoginController::class, 'store']);
 });
 
-
+Route::get('/admin', function(){
+    Gate::authorize('view-admin');
+    return 'Private Admin Section Content';
+});
