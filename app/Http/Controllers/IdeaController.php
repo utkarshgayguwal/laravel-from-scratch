@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\Idea\StoreIdeaRequest;
 use App\Http\Requests\Idea\UpdateIdeaRequest;
 use App\Models\Idea;
+use App\Notifications\IdeaPublished;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 
@@ -35,10 +36,12 @@ class IdeaController extends Controller
     public function store(StoreIdeaRequest $request)
     {
 
-        Auth::user()->ideas()->create([
+        $idea = Auth::user()->ideas()->create([
             'description' => $request->description,
             'status'      => 'pending',
         ]);
+
+        Auth::user()->notify(new IdeaPublished($idea));
 
         return redirect('/ideas');
     }
